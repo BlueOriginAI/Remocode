@@ -1,0 +1,57 @@
+# Antigravity
+
+Remocode runs Google's official Antigravity ACP agent on your selected environment, using the CLI installed on that environment. On a desktop with an OS keyring, the default Google account instance reuses the local `agy` login. Separate provider instances keep their own sign-ins.
+
+## Set up Antigravity
+
+1. Open **Settings → Providers** (web or desktop), choose your environment, and enable **Antigravity**.
+2. Install the managed runtime (requires 1.25+ GiB free disk space; supports macOS Apple Silicon/Intel, Linux x64/ARM64 glibc/musl, and Windows x64/ARM64).
+3. For the default Google account instance, Remocode checks the existing CLI login and loads its models automatically. If the CLI has no login yet, sign in through `agy` on that machine, then click **Refresh models**. An existing app-managed login or an additional instance continues to use **Sign in** in provider settings.
+
+- **Remote sign-in**: Paste the temporary code (or full URL) from Google's completion page into Remocode's code field.
+- **Manual binary**: Install [Antigravity CLI](https://antigravity.google/docs/getting-started) and set **Binary path** to `agy`. Leave blank to use the managed runtime (or `PATH`).
+- **Updates**: Click **Update Antigravity** in provider settings. Remocode requires Antigravity **1.5.1+** (1.5.12+ recommended); running threads finish on their original runtime.
+
+### Sign-in methods
+
+Choose **Sign-in method** in the Antigravity instance settings:
+
+| Method                         | Credentials                                                             |
+| ------------------------------ | ----------------------------------------------------------------------- |
+| **Google account**             | Personal Google browser sign-in                                         |
+| **Gemini Enterprise**          | Browser sign-in, GCP project, and GCP location                          |
+| **Gemini API key**             | API key (no browser required)                                           |
+| **Agent Platform / Vertex AI** | API key, or GCP project + location with Application Default Credentials |
+
+API keys are stored outside `settings.json`, and ambient `GEMINI_API_KEY` / Google env vars do not override the instance's configured method.
+
+## Models, planning, and goals
+
+- Models (including Claude and GPT when included in your plan) and thinking levels come from your Antigravity account.
+- Use `/plan` for planning, `/compact` to summarize (if supported by your runtime), or `/clear` for a fresh session.
+- **Edit from here** starts a fresh Antigravity session with the kept conversation history.
+- **Native goals**: Send `/goal <objective>` when supported by your runtime. Use **Stop** to interrupt, then tell Antigravity to stop pursuing it before starting new work (`pause`/`resume`/`clear` are not supported).
+- **Subagents**: Batched subagent activity is inspectable read-only via **Subagent work** (**Work** on mobile).
+- Antigravity creates empty `.gemini/skills` and `.agents/skills` directories in workspaces on start (untracked by Git).
+
+### Skills and attachments
+
+- **Project skills**: Loaded in priority order from `.gemini/skills`, `.agents/skills`, then `.agent/skills`.
+- **Global skills**: Loaded from `~/.gemini/config/skills` or `~/.gemini/antigravity-cli/skills` (list `~/.agents/skills` in `~/.gemini/config/skills.json` or `.agents/skills.json` to include it).
+- **Attachments**: Images and audio go directly to the model; PDFs and text files load as documents; videos and other files pass a saved file path (supported videos go natively to Gemini models).
+
+## Multiple accounts and removal
+
+Manage a shared CLI login, including sign-out, through `agy` on that machine. The sign-out action below applies to app-managed accounts. Add a separate Antigravity instance in **Settings → Providers** for each Google account (runtimes are shared on disk).
+
+| Action                              | Effect                                                                  |
+| ----------------------------------- | ----------------------------------------------------------------------- |
+| **Disable**                         | Stops sessions; keeps saved login and history.                          |
+| **Sign out** (or `/logout` in chat) | Stops sessions and removes saved login; keeps history.                  |
+| **Remove downloaded runtime**       | Deletes shared runtime after instances are disabled; keeps credentials. |
+
+## Usage and troubleshooting
+
+- **Usage → Limits** shows allowances reported by the Antigravity CLI for a signed-in personal Google account. The desktop sidebar shows the remaining allowance alongside other signed-in agents. **Usage** also shows tokens and cost from Antigravity's local history.
+- Use **Refresh provider status** (web/desktop) or **Refresh models** (mobile) to reload models and access.
+- For `SUBSCRIPTION_REQUIRED` or account restriction errors, see [Google's account plans](https://antigravity.google/docs/plans).
