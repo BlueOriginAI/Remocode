@@ -15,7 +15,7 @@
 
 <br/>
 
-<img src="assets/remocode-ide-preview.png" width="880" alt="RemoCode IDE — 终端、文件树与源代码管理" />
+<img src="assets/remocode-preview.png" width="880" alt="Remocode — Rust 原生·多开不卡 · Code Agent + Personal Agent（macOS 桌面端 + iOS 移动端）" />
 
 </div>
 
