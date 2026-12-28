@@ -15,7 +15,11 @@
 
 <br/>
 
-<img src="assets/remocode-preview.png" width="880" alt="Remocode — Rust 原生·多开不卡 · Code Agent + Personal Agent（macOS 桌面端 + iOS 移动端）" />
+<img src="assets/remocode-preview-ide.png" width="880" alt="Remocode IDE 形态 — 多项目并行、对话流与 97 成员蜂群蜂巢图谱（macOS 桌面端 + iOS / Android 移动端）" />
+
+<br/><br/>
+
+<img src="assets/remocode-preview-pa.png" width="880" alt="Remocode PA 形态 — 个人助理、邮件待办与自动化巡检（macOS 桌面端 + iOS / Android 移动端）" />
 
 </div>
 
